@@ -1,0 +1,36 @@
+type Query {
+    getPhoneById(id: ID): PhoneDTO
+    getPhoneByIMEI(imei: String): PhoneDTO
+    getPhones: [PhoneDTO]
+    getPhoneByModel(model: String): [PhoneDTO]
+    getPhoneByModelAndPrice(model: String, price: Float): [PhoneDTO]
+    getPhonesByPriceRange(min: Float, max: Float): [PhoneDTO]
+}
+
+type Mutation {
+    savePhone(phone: PhoneInput): PhoneDTO
+    updatePhone(id: ID, phone: PhoneInput): PhoneDTO
+    updatePhonePrice(id: ID, price: Float): PhoneDTO
+    deletePhone(id: ID): PhoneDTO
+}
+
+type Subscription {
+    phoneAdded: PhoneDTO
+    phoneUpdated: PhoneDTO
+    phoneDeleted: ID
+}
+
+type PhoneDTO {
+    id: ID
+    model: String
+    color: String
+    IMEI: String
+    price: Float
+}
+
+input PhoneInput {
+    model: String
+    color: String
+    IMEI: String
+    price: Float
+}
